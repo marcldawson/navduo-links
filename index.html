@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NAVDUO</title>
+<meta property="og:title" content="Shared from NAVDUO">
+<meta property="og:description" content="Open it in the NAVDUO app.">
+<style>
+  :root { color-scheme: light dark; --bg: #f4f6f8; --fg: #14181d; --card: #ffffff; --accent: #1565c0; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #14181d; --fg: #eef1f4; --card: #1f252c; --accent: #4f9cf0; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 -apple-system, system-ui, sans-serif; }
+  main { max-width: 420px; margin: 0 auto; padding: 48px 16px; text-align: center; }
+  .card { background: var(--card); border-radius: 16px; padding: 28px 20px; }
+  h1 { font-size: 26px; letter-spacing: 2px; margin: 0 0 8px; }
+  a.btn { display: inline-block; margin-top: 20px; padding: 14px 28px; min-height: 20px; border-radius: 12px;
+          background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+  p.small { font-size: 14px; opacity: .75; margin-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <h1>NAVDUO</h1>
+    <p id="msg">This link was shared from NAVDUO. Open it in the app.</p>
+    <a class="btn" id="open" href="#" hidden>Open in NAVDUO</a>
+    <p class="small">Don't have NAVDUO yet? It's in testing; ask the person who shared this for an invite.</p>
+  </div>
+</main>
+<script>
+  (function () {
+    // Only /c/, /t/ and /e/ links with an opaque code. The code is never shown or sent anywhere.
+    var m = location.pathname.match(/^\/([cte])\/([A-Za-z0-9_-]{1,64})\/?$/);
+    if (!m) { document.getElementById('msg').textContent = 'This page is for NAVDUO links.'; return; }
+    var path = m[1] + '/' + m[2];
+    var isAndroid = /Android/i.test(navigator.userAgent);
+    var href = isAndroid
+      ? 'intent://' + path + '#Intent;scheme=navduo;package=com.totalnav.totalnav;end'
+      : 'navduo://' + path;
+    var a = document.getElementById('open');
+    a.setAttribute('href', href);
+    a.hidden = false;
+  })();
+</script>
+</body>
+</html>

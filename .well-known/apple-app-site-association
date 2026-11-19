@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["HGNPH6NT5W.com.totalnav.totalnav"],
+        "components": [
+          { "/": "/c/*" },
+          { "/": "/t/*" },
+          { "/": "/e/*" }
+        ]
+      }
+    ]
+  }
+}

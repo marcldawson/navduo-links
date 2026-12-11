@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["HGNPH6NT5W.com.totalnav.totalnav"],
+        "appIDs": ["HGNPH6NT5W.com.totalnav.totalnav", "HGNPH6NT5W.com.navduo.app"],
         "components": [
           { "/": "/c/*" },
           { "/": "/t/*" },

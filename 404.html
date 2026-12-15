@@ -36,7 +36,7 @@
     var path = m[1] + '/' + m[2];
     var isAndroid = /Android/i.test(navigator.userAgent);
     var href = isAndroid
-      ? 'intent://' + path + '#Intent;scheme=navduo;package=com.totalnav.totalnav;end'
+      ? 'intent://' + path + '#Intent;scheme=navduo;package=com.navduo.app;end'
       : 'navduo://' + path;
     var a = document.getElementById('open');
     a.setAttribute('href', href);
